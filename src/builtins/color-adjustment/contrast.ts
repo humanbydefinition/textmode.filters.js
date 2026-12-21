@@ -1,4 +1,4 @@
-import { defineBuiltinFilter } from '../definition';
+import { defineBuiltinFilter } from '../definition.js';
 import contrastSource from './contrast.frag';
 
 /**
@@ -10,8 +10,6 @@ import contrastSource from './contrast.frag';
  * {@includeCode ../../../examples/ColorAdjustment/contrast/sketch.js}
  *
  * @category Color adjustment filters
- *
- * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/ContrastOptions | ContrastOptions API reference}
  */
 export interface ContrastOptions {
 	/**
@@ -23,8 +21,6 @@ export interface ContrastOptions {
 	 * - `0.0` = solid gray
 	 *
 	 * @default 1.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/ContrastOptions#amount | ContrastOptions.amount API reference}
 	 */
 	amount?: number;
 }

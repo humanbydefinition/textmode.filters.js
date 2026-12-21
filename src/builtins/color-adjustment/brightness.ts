@@ -1,4 +1,4 @@
-import { defineBuiltinFilter } from '../definition';
+import { defineBuiltinFilter } from '../definition.js';
 import brightnessSource from './brightness.frag';
 
 /**
@@ -10,8 +10,6 @@ import brightnessSource from './brightness.frag';
  * {@includeCode ../../../examples/ColorAdjustment/brightness/sketch.js}
  *
  * @category Color adjustment filters
- *
- * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/BrightnessOptions | BrightnessOptions API reference}
  */
 export interface BrightnessOptions {
 	/**
@@ -23,8 +21,6 @@ export interface BrightnessOptions {
 	 * - `0.0` = completely black
 	 *
 	 * @default 1.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/BrightnessOptions#amount | BrightnessOptions.amount API reference}
 	 */
 	amount?: number;
 }

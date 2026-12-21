@@ -1,4 +1,4 @@
-import { defineBuiltinFilter } from '../definition';
+import { defineBuiltinFilter } from '../definition.js';
 import invertSource from './invert.frag';
 
 export const invertFilter = defineBuiltinFilter({

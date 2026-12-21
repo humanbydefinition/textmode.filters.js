@@ -1,4 +1,4 @@
-import { defineBuiltinFilter } from '../definition';
+import { defineBuiltinFilter } from '../definition.js';
 import crtMattiasSource from './crtMattias.frag';
 
 /**
@@ -14,8 +14,6 @@ import crtMattiasSource from './crtMattias.frag';
  * @see {@link https://github.com/libretro/glsl-shaders/blob/master/crt/shaders/crt-mattias.glsl | Original shader by Mattias Gustavsson}
  *
  * @category Stylization filters
- *
- * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/CrtMattiasOptions | CrtMattiasOptions API reference}
  */
 export interface CrtMattiasOptions {
 	/**
@@ -26,8 +24,6 @@ export interface CrtMattiasOptions {
 	 * - `1.0` = maximum curvature
 	 *
 	 * @default 0.5
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/CrtMattiasOptions#curvature | CrtMattiasOptions.curvature API reference}
 	 */
 	curvature?: number;
 
@@ -37,8 +33,6 @@ export interface CrtMattiasOptions {
 	 * Higher values make the scanline crawl faster.
 	 *
 	 * @default 1.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/CrtMattiasOptions#scanspeed | CrtMattiasOptions.scanSpeed API reference}
 	 */
 	scanSpeed?: number;
 
@@ -49,8 +43,6 @@ export interface CrtMattiasOptions {
 	 * Typically use elapsed time in seconds or frame count.
 	 *
 	 * @default 0.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/CrtMattiasOptions#time | CrtMattiasOptions.time API reference}
 	 */
 	time?: number;
 }

@@ -1,4 +1,7 @@
 {
 	"extends": "@textmode/tsconfig/browser-library.json",
-	"include": ["src", "tests", "vite.config.ts", "vitest.config.ts", "vite-plugins"]
+	"compilerOptions": {
+		"types": ["node", "@textmode/build/client"]
+	},
+	"include": ["src", "tests", "vite.config.ts", "vitest.config.ts"]
 }

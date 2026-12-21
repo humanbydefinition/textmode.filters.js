@@ -1,4 +1,4 @@
-import { defineBuiltinFilter } from '../definition';
+import { defineBuiltinFilter } from '../definition.js';
 import scanlinesSource from './scanlines.frag';
 
 /**
@@ -12,8 +12,6 @@ import scanlinesSource from './scanlines.frag';
  * {@includeCode ../../../examples/Stylization/scanlines/sketch.js}
  *
  * @category Stylization filters
- *
- * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/ScanlinesOptions | ScanlinesOptions API reference}
  */
 export interface ScanlinesOptions {
 	/**
@@ -24,8 +22,6 @@ export interface ScanlinesOptions {
 	 * Minimum value: `10.0`
 	 *
 	 * @default 300.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/ScanlinesOptions#count | ScanlinesOptions.count API reference}
 	 */
 	count?: number;
 
@@ -37,8 +33,6 @@ export interface ScanlinesOptions {
 	 * - `1.0` = solid (no gaps)
 	 *
 	 * @default 0.5
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/ScanlinesOptions#linewidth | ScanlinesOptions.lineWidth API reference}
 	 */
 	lineWidth?: number;
 
@@ -50,8 +44,6 @@ export interface ScanlinesOptions {
 	 * - `1.0` = maximum darkness (solid black lines)
 	 *
 	 * @default 0.75
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/ScanlinesOptions#intensity | ScanlinesOptions.intensity API reference}
 	 */
 	intensity?: number;
 
@@ -63,8 +55,6 @@ export interface ScanlinesOptions {
 	 * - Higher values = faster scrolling
 	 *
 	 * @default 1.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/ScanlinesOptions#speed | ScanlinesOptions.speed API reference}
 	 */
 	speed?: number;
 
@@ -74,8 +64,6 @@ export interface ScanlinesOptions {
 	 * Increment this value each frame to animate the scrolling effect.
 	 *
 	 * @default 0.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/ScanlinesOptions#time | ScanlinesOptions.time API reference}
 	 */
 	time?: number;
 }

@@ -6,19 +6,17 @@ import type {
 	Textmodifier,
 } from 'textmode.js';
 
-import { BUILTIN_CATALOG } from '../builtins/catalog';
-import type { FilterName, TextmodeFilterShader, TextmodeFilterUniformDefinitions } from '../public/filter-types';
-import { FilterRegistry } from './FilterRegistry';
-import { FilterRenderer } from './FilterRenderer';
-import { FilterScheduler } from './FilterScheduler';
-import type { NormalizedFilterDescriptor, ResolvedFilterPass } from './types';
+import { BUILTIN_CATALOG } from '../builtins/catalog.js';
+import type { FilterName, TextmodeFilterShader, TextmodeFilterUniformDefinitions } from '../public/filter-types.js';
+import { FilterRegistry } from './FilterRegistry.js';
+import { FilterRenderer } from './FilterRenderer.js';
+import { FilterScheduler } from './FilterScheduler.js';
+import type { NormalizedFilterDescriptor, ResolvedFilterPass } from './types.js';
 
 /**
  * Owns filter registration, queues, GPU resources, pass execution, and cleanup.
  *
  * @category Filter management
- *
- * @see {@link https://code.textmode.art/api/textmode.filters.js/classes/TextmodeFilterManager | TextmodeFilterManager API reference}
  */
 export class TextmodeFilterManager {
 	private readonly _textmodifier: Textmodifier;
@@ -48,8 +46,6 @@ export class TextmodeFilterManager {
 	 * ```ts
 	 * await t.filters.register('duotone', fragmentSource, { u_amount: ['amount', 1] });
 	 * ```
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/classes/TextmodeFilterManager#register | TextmodeFilterManager.register API reference}
 	 */
 	public async register(
 		id: FilterName,
@@ -68,8 +64,6 @@ export class TextmodeFilterManager {
 	 * ```ts
 	 * t.filters.unregister('duotone');
 	 * ```
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/classes/TextmodeFilterManager#unregister | TextmodeFilterManager.unregister API reference}
 	 */
 	public unregister(id: FilterName): boolean {
 		return this._registry.unregister(id);
@@ -82,8 +76,6 @@ export class TextmodeFilterManager {
 	 * ```ts
 	 * if (t.filters.has('duotone')) t.filter('duotone');
 	 * ```
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/classes/TextmodeFilterManager#has | TextmodeFilterManager.has API reference}
 	 */
 	public has(id: FilterName): boolean {
 		return this._registry.has(id);

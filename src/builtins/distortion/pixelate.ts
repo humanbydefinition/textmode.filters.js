@@ -1,4 +1,4 @@
-import { defineBuiltinFilter } from '../definition';
+import { defineBuiltinFilter } from '../definition.js';
 import pixelateSource from './pixelate.frag';
 
 /**
@@ -11,8 +11,6 @@ import pixelateSource from './pixelate.frag';
  * {@includeCode ../../../examples/Distortion/pixelate/sketch.js}
  *
  * @category Distortion filters
- *
- * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/PixelateOptions | PixelateOptions API reference}
  */
 export interface PixelateOptions {
 	/**
@@ -23,8 +21,6 @@ export interface PixelateOptions {
 	 * Minimum value: `1.0`
 	 *
 	 * @default 4.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/PixelateOptions#pixelsize | PixelateOptions.pixelSize API reference}
 	 */
 	pixelSize?: number;
 }

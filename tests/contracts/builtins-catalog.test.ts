@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { BUILTIN_CATALOG } from '../../src/builtins/catalog';
-import type { BuiltInFilterName, BuiltInFilterParameterMap } from '../../src/builtins/catalog';
+import { BUILTIN_CATALOG } from '../../src/builtins/catalog.js';
+import type { BuiltInFilterName, BuiltInFilterParameterMap } from '../../src/builtins/catalog.js';
 
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
 

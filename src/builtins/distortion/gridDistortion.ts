@@ -1,4 +1,4 @@
-import { defineBuiltinFilter } from '../definition';
+import { defineBuiltinFilter } from '../definition.js';
 import gridDistortionSource from './gridDistortion.frag';
 
 function createFactorDefaults(): number[] {
@@ -19,8 +19,6 @@ function createFactorDefaults(): number[] {
  * {@includeCode ../../../examples/Distortion/gridDistortion/sketch.js}
  *
  * @category Distortion filters
- *
- * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/GridDistortionOptions | GridDistortionOptions API reference}
  */
 export interface GridDistortionOptions {
 	/**
@@ -31,8 +29,6 @@ export interface GridDistortionOptions {
 	 * Maximum value: `[128, 128]`
 	 *
 	 * @default [80.0, 40.0]
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/GridDistortionOptions#gridcelldimensions | GridDistortionOptions.gridCellDimensions API reference}
 	 */
 	gridCellDimensions?: [number, number];
 
@@ -43,8 +39,6 @@ export interface GridDistortionOptions {
 	 * `[t.grid.cols * t.grid.cellWidth, t.grid.rows * t.grid.cellHeight]`
 	 *
 	 * @default [640.0, 320.0]
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/GridDistortionOptions#gridpixeldimensions | GridDistortionOptions.gridPixelDimensions API reference}
 	 */
 	gridPixelDimensions?: [number, number];
 
@@ -54,8 +48,6 @@ export interface GridDistortionOptions {
 	 * Use `[t.grid.offsetX, t.grid.offsetY]` to match your grid position.
 	 *
 	 * @default [0.0, 0.0]
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/GridDistortionOptions#gridoffsetdimensions | GridDistortionOptions.gridOffsetDimensions API reference}
 	 */
 	gridOffsetDimensions?: [number, number];
 
@@ -69,8 +61,6 @@ export interface GridDistortionOptions {
 	 * - `1.0` = maximum width
 	 *
 	 * @default Array(128).fill(0.5)
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/GridDistortionOptions#widthfactors | GridDistortionOptions.widthFactors API reference}
 	 */
 	widthFactors?: number[];
 
@@ -84,8 +74,6 @@ export interface GridDistortionOptions {
 	 * - `1.0` = maximum height
 	 *
 	 * @default Array(128).fill(0.5)
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/GridDistortionOptions#heightfactors | GridDistortionOptions.heightFactors API reference}
 	 */
 	heightFactors?: number[];
 
@@ -95,8 +83,6 @@ export interface GridDistortionOptions {
 	 * Higher values create more dramatic width variations.
 	 *
 	 * @default 0.5
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/GridDistortionOptions#widthvariationscale | GridDistortionOptions.widthVariationScale API reference}
 	 */
 	widthVariationScale?: number;
 
@@ -106,8 +92,6 @@ export interface GridDistortionOptions {
 	 * Higher values create more dramatic height variations.
 	 *
 	 * @default 0.5
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/GridDistortionOptions#heightvariationscale | GridDistortionOptions.heightVariationScale API reference}
 	 */
 	heightVariationScale?: number;
 }

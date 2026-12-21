@@ -1,4 +1,4 @@
-import { defineBuiltinFilter } from '../definition';
+import { defineBuiltinFilter } from '../definition.js';
 import saturationSource from './saturation.frag';
 
 /**
@@ -11,8 +11,6 @@ import saturationSource from './saturation.frag';
  * {@includeCode ../../../examples/ColorAdjustment/saturation/sketch.js}
  *
  * @category Color adjustment filters
- *
- * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/SaturationOptions | SaturationOptions API reference}
  */
 export interface SaturationOptions {
 	/**
@@ -23,8 +21,6 @@ export interface SaturationOptions {
 	 * - `> 1.0` = vivid/oversaturated colors
 	 *
 	 * @default 1.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/SaturationOptions#amount | SaturationOptions.amount API reference}
 	 */
 	amount?: number;
 }

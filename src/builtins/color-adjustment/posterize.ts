@@ -1,4 +1,4 @@
-import { defineBuiltinFilter } from '../definition';
+import { defineBuiltinFilter } from '../definition.js';
 import posterizeSource from './posterize.frag';
 
 /**
@@ -11,8 +11,6 @@ import posterizeSource from './posterize.frag';
  * {@includeCode ../../../examples/ColorAdjustment/posterize/sketch.js}
  *
  * @category Color adjustment filters
- *
- * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/PosterizeOptions | PosterizeOptions API reference}
  */
 export interface PosterizeOptions {
 	/**
@@ -26,8 +24,6 @@ export interface PosterizeOptions {
 	 * - `8+` = subtle posterization
 	 *
 	 * @default 4.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/PosterizeOptions#levels | PosterizeOptions.levels API reference}
 	 */
 	levels?: number;
 }

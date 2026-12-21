@@ -1,4 +1,4 @@
-import { defineBuiltinFilter } from '../definition';
+import { defineBuiltinFilter } from '../definition.js';
 import bloomSource from './bloom.frag';
 
 /**
@@ -12,8 +12,6 @@ import bloomSource from './bloom.frag';
  * {@includeCode ../../../examples/Stylization/bloom/sketch.js}
  *
  * @category Stylization filters
- *
- * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/BloomOptions | BloomOptions API reference}
  */
 export interface BloomOptions {
 	/**
@@ -24,8 +22,6 @@ export interface BloomOptions {
 	 * - `1.0` = only the brightest pixels glow
 	 *
 	 * @default 0.5
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/BloomOptions#threshold | BloomOptions.threshold API reference}
 	 */
 	threshold?: number;
 
@@ -37,8 +33,6 @@ export interface BloomOptions {
 	 * - `2.0+` = very bright, intense glow
 	 *
 	 * @default 1.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/BloomOptions#intensity | BloomOptions.intensity API reference}
 	 */
 	intensity?: number;
 
@@ -52,8 +46,6 @@ export interface BloomOptions {
 	 * - `10.0+` = wide, diffuse glow
 	 *
 	 * @default 4.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/BloomOptions#radius | BloomOptions.radius API reference}
 	 */
 	radius?: number;
 }

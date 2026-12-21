@@ -8,7 +8,7 @@ import {
 	discoverShaderFiles,
 	parseDefaultExport,
 	transformedCode,
-} from '../../harness/shaderTransform';
+} from '../../harness/shaderTransform.js';
 
 describe('filters GLSL build contract', () => {
 	let plugin: ReturnType<typeof createFiltersPlugin> extends Promise<infer T> ? T : never;
@@ -36,24 +36,20 @@ describe('filters GLSL build contract', () => {
 			);
 			expect(shader).toMatch(/\bin vec2 v_uv\b/);
 			expect(shader).toMatch(/\bout vec4 fragColor\b/);
-			expect(shader).toMatch(/\buniform sampler2D u_texture\b/);
+			expect(shader).toMatch(/\buniform\s+(?:(?:lowp|mediump|highp)\s+)?sampler2D\s+u_texture\b/);
 			if (readFileSync(shaderFile, 'utf8').includes('uniform vec2 u_resolution')) {
-				expect(shader).toMatch(/\buniform vec2 u_resolution\b/);
+				expect(shader).toMatch(/\buniform\s+(?:(?:lowp|mediump|highp)\s+)?vec2\s+u_resolution\b/);
 			}
 		}
 	});
 
-	it('renames private uniforms together with their registration keys', async () => {
+	it('preserves private uniforms together with their registration keys', async () => {
 		const sourcePath = resolve(process.cwd(), 'src/builtins/color-adjustment/brightness.ts');
 		const source = readFileSync(sourcePath, 'utf8');
-		const transformedHost = await transformedCode(plugin, source, sourcePath);
 		const shaderPath = resolve(process.cwd(), 'src/builtins/color-adjustment/brightness.frag');
 		const shader = parseDefaultExport(await transformedCode(plugin, readFileSync(shaderPath, 'utf8'), shaderPath));
-		const privateUniform = shader.match(/\buniform float (U[0-9A-Za-z]+)\b/)?.[1];
 
-		expect(privateUniform).toBeTruthy();
-		expect(shader).not.toContain('u_amount');
-		expect(transformedHost).not.toContain('u_amount:');
-		expect(transformedHost).toContain(`${privateUniform}:`);
+		expect(shader).toMatch(/\buniform\s+(?:(?:lowp|mediump|highp)\s+)?float\s+u_amount\b/);
+		expect(source).toContain('u_amount:');
 	});
 });

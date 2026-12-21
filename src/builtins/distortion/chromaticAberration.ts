@@ -1,4 +1,4 @@
-import { defineBuiltinFilter } from '../definition';
+import { defineBuiltinFilter } from '../definition.js';
 import chromaticAberrationSource from './chromaticAberration.frag';
 
 /**
@@ -11,8 +11,6 @@ import chromaticAberrationSource from './chromaticAberration.frag';
  * {@includeCode ../../../examples/Distortion/chromaticAberration/sketch.js}
  *
  * @category Distortion filters
- *
- * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/ChromaticAberrationOptions | ChromaticAberrationOptions API reference}
  */
 export interface ChromaticAberrationOptions {
 	/**
@@ -21,8 +19,6 @@ export interface ChromaticAberrationOptions {
 	 * Controls how far the red and blue channels are separated from green.
 	 *
 	 * @default 5.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/ChromaticAberrationOptions#amount | ChromaticAberrationOptions.amount API reference}
 	 */
 	amount?: number;
 
@@ -36,8 +32,6 @@ export interface ChromaticAberrationOptions {
 	 * The vector is normalized internally, so `[2, 0]` is the same as `[1, 0]`.
 	 *
 	 * @default [1.0, 0.0]
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/ChromaticAberrationOptions#direction | ChromaticAberrationOptions.direction API reference}
 	 */
 	direction?: [number, number];
 }
