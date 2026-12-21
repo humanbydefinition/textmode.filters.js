@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { FiltersPlugin } from '../../src/index';
-import { BUILTIN_CATALOG } from '../../src/builtins/catalog';
-import { filterRuntime } from '../harness/filterRuntime';
-import { framebuffer } from '../harness/framebuffer';
+import { FiltersPlugin } from '../../src/index.js';
+import { BUILTIN_CATALOG } from '../../src/builtins/catalog.js';
+import { filterRuntime } from '../harness/filterRuntime.js';
+import { framebuffer } from '../harness/framebuffer.js';
 
 afterEach(() => {
 	vi.restoreAllMocks();

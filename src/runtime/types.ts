@@ -1,5 +1,5 @@
 import type { TextmodeShader } from 'textmode.js';
-import type { BuiltinFilterDescriptor } from '../builtins/definition';
+import type { BuiltinFilterDescriptor } from '../builtins/definition.js';
 
 export type UniformBinding = BuiltinFilterDescriptor['uniforms'][number];
 

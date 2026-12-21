@@ -2,24 +2,26 @@ import { resolve } from 'node:path';
 
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { BUILTIN_CATALOG } from '../../../src/builtins/catalog';
+import { BUILTIN_CATALOG } from '../../../src/builtins/catalog.js';
 import {
 	createFiltersPlugin,
 	discoverShaderFiles,
 	parseDefaultExport,
 	transformedCode,
-} from '../../harness/shaderTransform';
+} from '../../harness/shaderTransform.js';
 import { readFileSync } from 'node:fs';
 
 const HOST_UNIFORMS = new Set(['u_texture', 'u_resolution']);
 
 function collectUniformNames(shader: string): Set<string> {
 	const names = new Set<string>();
-	const pattern =
-		/\buniform\s+(?:(?:lowp|mediump|highp)\s+)?[A-Za-z0-9_]+(?:\s*\[[^\]]*\])?\s+([A-Za-z_][A-Za-z0-9_]*)/g;
+	const pattern = /\buniform\s+(?:(?:lowp|mediump|highp)\s+)?[A-Za-z0-9_]+(?:\s*\[[^\]]*\])?\s+([^;]+);/g;
 	let match: RegExpExecArray | null;
 	while ((match = pattern.exec(shader)) !== null) {
-		names.add(match[1]!);
+		for (const declaration of match[1]!.split(',')) {
+			const name = declaration.trim().match(/^([A-Za-z_][A-Za-z0-9_]*)/)?.[1];
+			if (name) names.add(name);
+		}
 	}
 	return names;
 }

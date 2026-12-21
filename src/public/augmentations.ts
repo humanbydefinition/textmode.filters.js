@@ -1,7 +1,7 @@
 import 'textmode.js';
 import type {} from 'textmode.js/addon';
-import type { BuiltInFilterName, BuiltInFilterParameterMap } from '../builtins/catalog';
-import type { TextmodeFilterManager } from '../runtime/TextmodeFilterManager';
+import type { BuiltInFilterName, BuiltInFilterParameterMap } from '../builtins/catalog.js';
+import type { TextmodeFilterManager } from '../runtime/TextmodeFilterManager.js';
 
 type FilterArguments<TName extends string> = TName extends BuiltInFilterName
 	? [params?: BuiltInFilterParameterMap[TName]]

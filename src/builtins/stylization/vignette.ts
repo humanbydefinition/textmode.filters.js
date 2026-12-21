@@ -1,4 +1,4 @@
-import { defineBuiltinFilter } from '../definition';
+import { defineBuiltinFilter } from '../definition.js';
 import vignetteSource from './vignette.frag';
 
 /**
@@ -11,8 +11,6 @@ import vignetteSource from './vignette.frag';
  * {@includeCode ../../../examples/Stylization/vignette/sketch.js}
  *
  * @category Stylization filters
- *
- * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/VignetteOptions | VignetteOptions API reference}
  */
 export interface VignetteOptions {
 	/**
@@ -23,8 +21,6 @@ export interface VignetteOptions {
 	 * - `1.0` = very dark edges
 	 *
 	 * @default 0.5
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/VignetteOptions#amount | VignetteOptions.amount API reference}
 	 */
 	amount?: number;
 
@@ -36,8 +32,6 @@ export interface VignetteOptions {
 	 * - `1.0` = very soft, gradual falloff
 	 *
 	 * @default 0.5
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/VignetteOptions#softness | VignetteOptions.softness API reference}
 	 */
 	softness?: number;
 
@@ -49,8 +43,6 @@ export interface VignetteOptions {
 	 * - `1.0` = circular/elliptical
 	 *
 	 * @default 0.5
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/VignetteOptions#roundness | VignetteOptions.roundness API reference}
 	 */
 	roundness?: number;
 }

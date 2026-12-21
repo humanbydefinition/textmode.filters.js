@@ -7,7 +7,7 @@ import type {
 } from 'textmode.js';
 
 import filterVertexSource from '../shaders/filter.vert';
-import type { ResolvedFilterPass } from './types';
+import type { ResolvedFilterPass } from './types.js';
 
 type ScratchPool = [TextmodeFramebuffer, TextmodeFramebuffer];
 

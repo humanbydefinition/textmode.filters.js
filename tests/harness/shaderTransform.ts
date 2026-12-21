@@ -3,8 +3,6 @@ import { resolve } from 'node:path';
 
 import { textmodeGlsl } from '@textmode/build';
 
-import { publicShaderSymbols } from '../../vite-plugins/glsl-public-symbols';
-
 export type FiltersPlugin = ReturnType<typeof textmodeGlsl>;
 
 export function discoverShaderFiles(directory: string, extension: string): string[] {
@@ -23,11 +21,6 @@ export function discoverShaderFiles(directory: string, extension: string): strin
 export async function createFiltersPlugin(): Promise<FiltersPlugin> {
 	const plugin = textmodeGlsl({
 		shaderRoots: ['src/builtins', 'src/shaders'],
-		includeRoots: ['src/builtins', 'src/shaders'],
-		publicSymbols: publicShaderSymbols,
-		hostIdentifiers: {
-			sourceRoots: ['src'],
-		},
 	});
 
 	if (typeof plugin.configResolved !== 'function' || typeof plugin.buildStart !== 'function') {

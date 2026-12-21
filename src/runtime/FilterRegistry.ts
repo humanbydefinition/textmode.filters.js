@@ -1,7 +1,7 @@
 import type { Textmodifier } from 'textmode.js';
-import type { BuiltinFilterDescriptor } from '../builtins/definition';
-import type { NormalizedFilterDescriptor, UniformBinding } from './types';
-import type { TextmodeFilterShader, TextmodeFilterUniformDefinitions } from '../public/filter-types';
+import type { BuiltinFilterDescriptor } from '../builtins/definition.js';
+import type { NormalizedFilterDescriptor, UniformBinding } from './types.js';
+import type { TextmodeFilterShader, TextmodeFilterUniformDefinitions } from '../public/filter-types.js';
 
 /**
  * Owns filter definitions, shader compilation, atomic replacement, lookup, and disposal.

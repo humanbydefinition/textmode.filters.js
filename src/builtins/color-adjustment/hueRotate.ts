@@ -1,4 +1,4 @@
-import { defineBuiltinFilter } from '../definition';
+import { defineBuiltinFilter } from '../definition.js';
 import hueRotateSource from './hueRotate.frag';
 
 /**
@@ -11,8 +11,6 @@ import hueRotateSource from './hueRotate.frag';
  * {@includeCode ../../../examples/ColorAdjustment/hueRotate/sketch.js}
  *
  * @category Color adjustment filters
- *
- * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/HueRotateOptions | HueRotateOptions API reference}
  */
 export interface HueRotateOptions {
 	/**
@@ -25,8 +23,6 @@ export interface HueRotateOptions {
 	 * Values wrap around, so `370` is equivalent to `10`.
 	 *
 	 * @default 0.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/HueRotateOptions#angle | HueRotateOptions.angle API reference}
 	 */
 	angle?: number;
 }

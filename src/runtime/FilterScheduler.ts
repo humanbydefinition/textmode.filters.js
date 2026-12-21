@@ -1,6 +1,6 @@
 import type { TextmodeLayer } from 'textmode.js';
 
-import type { QueuedFilterRequest } from './types';
+import type { QueuedFilterRequest } from './types.js';
 
 interface LayerState {
 	phase: 'draw' | 'postDraw';

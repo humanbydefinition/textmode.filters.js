@@ -1,4 +1,4 @@
-import { defineBuiltinFilter } from '../definition';
+import { defineBuiltinFilter } from '../definition.js';
 import filmGrainSource from './filmGrain.frag';
 
 /**
@@ -13,8 +13,6 @@ import filmGrainSource from './filmGrain.frag';
  * {@includeCode ../../../examples/Stylization/filmGrain/sketch.js}
  *
  * @category Stylization filters
- *
- * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/FilmGrainOptions | FilmGrainOptions API reference}
  */
 export interface FilmGrainOptions {
 	/**
@@ -25,8 +23,6 @@ export interface FilmGrainOptions {
 	 * - `0.5+` = heavy, noticeable grain
 	 *
 	 * @default 0.2
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/FilmGrainOptions#intensity | FilmGrainOptions.intensity API reference}
 	 */
 	intensity?: number;
 
@@ -38,8 +34,6 @@ export interface FilmGrainOptions {
 	 * - `5.0+` = coarse, chunky grain
 	 *
 	 * @default 2.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/FilmGrainOptions#size | FilmGrainOptions.size API reference}
 	 */
 	size?: number;
 
@@ -51,8 +45,6 @@ export interface FilmGrainOptions {
 	 * - `2.0+` = fast, flickering grain
 	 *
 	 * @default 1.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/FilmGrainOptions#speed | FilmGrainOptions.speed API reference}
 	 */
 	speed?: number;
 
@@ -62,8 +54,6 @@ export interface FilmGrainOptions {
 	 * Increment this value each frame to animate the grain effect.
 	 *
 	 * @default 0.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/FilmGrainOptions#time | FilmGrainOptions.time API reference}
 	 */
 	time?: number;
 }

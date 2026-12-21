@@ -1,13 +1,11 @@
 import type { TextmodeLayer, TextmodePlugin, TextmodePluginContext } from 'textmode.js';
-import { TextmodeFilterManager } from '../runtime/TextmodeFilterManager';
-import packageMetadata from '../../package.json';
+import { TextmodeFilterManager } from '../runtime/TextmodeFilterManager.js';
+import packageMetadata from '../../package.json' with { type: 'json' };
 
 /**
  * GPU-accelerated filters plugin. Installing it adds the complete 18-filter workflow to one Textmodifier.
  *
  * @category Workflow
- *
- * @see {@link https://code.textmode.art/api/textmode.filters.js/variables/FiltersPlugin | FiltersPlugin API reference}
  */
 export const FiltersPlugin: TextmodePlugin = {
 	name: packageMetadata.name,

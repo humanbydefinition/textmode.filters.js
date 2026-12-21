@@ -61,7 +61,7 @@ describe('source import boundaries', () => {
 
 	it('never imports the package root from an internal module', () => {
 		for (const edge of edges) {
-			expect(relativeToRoot(edge.to), `${edge.from} imports the package root`).not.toBe('index.ts');
+			expect(relativeToRoot(edge.to), `${edge.from} imports the package root`).not.toMatch(/^index\.(?:ts|js)$/);
 		}
 	});
 
@@ -94,7 +94,9 @@ describe('source import boundaries', () => {
 			if (
 				toArea === 'runtime' &&
 				edge.typeOnly &&
-				relativeToRoot(edge.to).replace(/\.ts$/, '').endsWith('runtime/TextmodeFilterManager')
+				relativeToRoot(edge.to)
+					.replace(/\.(?:ts|js)$/, '')
+					.endsWith('runtime/TextmodeFilterManager')
 			) {
 				continue;
 			}

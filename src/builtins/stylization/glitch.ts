@@ -1,4 +1,4 @@
-import { defineBuiltinFilter } from '../definition';
+import { defineBuiltinFilter } from '../definition.js';
 import glitchSource from './glitch.frag';
 
 /**
@@ -11,8 +11,6 @@ import glitchSource from './glitch.frag';
  * {@includeCode ../../../examples/Stylization/glitch/sketch.js}
  *
  * @category Stylization filters
- *
- * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/GlitchOptions | GlitchOptions API reference}
  */
 export interface GlitchOptions {
 	/**
@@ -23,8 +21,6 @@ export interface GlitchOptions {
 	 * - `1.0+` = intense, chaotic glitching
 	 *
 	 * @default 0.0
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.filters.js/interfaces/GlitchOptions#amount | GlitchOptions.amount API reference}
 	 */
 	amount?: number;
 }

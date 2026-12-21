@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { TextmodeLayer } from 'textmode.js';
 
-import { FilterScheduler } from '../../src/runtime/FilterScheduler';
+import { FilterScheduler } from '../../src/runtime/FilterScheduler.js';
 
 function layer(): TextmodeLayer {
 	return {} as TextmodeLayer;
