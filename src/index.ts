@@ -52,13 +52,6 @@ export type { SepiaOptions } from './builtins/color-adjustment/sepia.js';
 export type { ThresholdOptions } from './builtins/color-adjustment/threshold.js';
 export type { VignetteOptions } from './builtins/stylization/vignette.js';
 
-import type { TextmodePlugin } from 'textmode.js';
-import { FiltersPlugin } from './plugin/FiltersPlugin.js';
-
-declare global {
-	interface Window {
-		FiltersPlugin?: TextmodePlugin;
-	}
-}
-
-if (typeof window !== 'undefined') window.FiltersPlugin = FiltersPlugin;
+// No browser globals are installed at import time: importing this package must not
+// overwrite properties owned by the host page. Browser consumers use the UMD
+// bundle global namespace or named ESM imports instead.
