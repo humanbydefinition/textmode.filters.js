@@ -67,13 +67,13 @@ describe('plugin lifecycle', () => {
 		expect(runtime.buffers.every((buffer) => vi.mocked(buffer.dispose).mock.calls.length === 1)).toBe(true);
 	});
 
-	it('exposes the plugin global on window when present', async () => {
+	it('does not install globals on window at import time', async () => {
 		const browserWindow = {};
 		vi.stubGlobal('window', browserWindow);
 		vi.resetModules();
 		const filtersModule = await import('../../src/index.js');
 		expect(filtersModule.FiltersPlugin).toBeDefined();
 		expect(filtersModule.TextmodeFilterManager).toBeDefined();
-		expect(browserWindow).toEqual({ FiltersPlugin: filtersModule.FiltersPlugin });
+		expect(browserWindow).toEqual({});
 	});
 });
