@@ -1,22 +1,22 @@
-import type { BuiltinFilterDescriptor } from './definition.js';
-import { brightnessFilter, type BrightnessOptions } from './color-adjustment/brightness.js';
-import { contrastFilter, type ContrastOptions } from './color-adjustment/contrast.js';
-import { grayscaleFilter, type GrayscaleOptions } from './color-adjustment/grayscale.js';
-import { hueRotateFilter, type HueRotateOptions } from './color-adjustment/hueRotate.js';
-import { invertFilter } from './color-adjustment/invert.js';
-import { posterizeFilter, type PosterizeOptions } from './color-adjustment/posterize.js';
-import { saturationFilter, type SaturationOptions } from './color-adjustment/saturation.js';
-import { sepiaFilter, type SepiaOptions } from './color-adjustment/sepia.js';
-import { thresholdFilter, type ThresholdOptions } from './color-adjustment/threshold.js';
-import { chromaticAberrationFilter, type ChromaticAberrationOptions } from './distortion/chromaticAberration.js';
-import { gridDistortionFilter, type GridDistortionOptions } from './distortion/gridDistortion.js';
-import { pixelateFilter, type PixelateOptions } from './distortion/pixelate.js';
-import { bloomFilter, type BloomOptions } from './stylization/bloom.js';
-import { crtMattiasFilter, type CrtMattiasOptions } from './stylization/crtMattias.js';
-import { filmGrainFilter, type FilmGrainOptions } from './stylization/filmGrain.js';
-import { glitchFilter, type GlitchOptions } from './stylization/glitch.js';
-import { scanlinesFilter, type ScanlinesOptions } from './stylization/scanlines.js';
-import { vignetteFilter, type VignetteOptions } from './stylization/vignette.js';
+import type { BuiltinFilterDescriptor } from './definition';
+import { brightnessFilter, type BrightnessOptions } from './color-adjustment/brightness';
+import { contrastFilter, type ContrastOptions } from './color-adjustment/contrast';
+import { grayscaleFilter, type GrayscaleOptions } from './color-adjustment/grayscale';
+import { hueRotateFilter, type HueRotateOptions } from './color-adjustment/hueRotate';
+import { invertFilter } from './color-adjustment/invert';
+import { posterizeFilter, type PosterizeOptions } from './color-adjustment/posterize';
+import { saturationFilter, type SaturationOptions } from './color-adjustment/saturation';
+import { sepiaFilter, type SepiaOptions } from './color-adjustment/sepia';
+import { thresholdFilter, type ThresholdOptions } from './color-adjustment/threshold';
+import { chromaticAberrationFilter, type ChromaticAberrationOptions } from './distortion/chromaticAberration';
+import { gridDistortionFilter, type GridDistortionOptions } from './distortion/gridDistortion';
+import { pixelateFilter, type PixelateOptions } from './distortion/pixelate';
+import { bloomFilter, type BloomOptions } from './stylization/bloom';
+import { crtMattiasFilter, type CrtMattiasOptions } from './stylization/crtMattias';
+import { filmGrainFilter, type FilmGrainOptions } from './stylization/filmGrain';
+import { glitchFilter, type GlitchOptions } from './stylization/glitch';
+import { scanlinesFilter, type ScanlinesOptions } from './stylization/scanlines';
+import { vignetteFilter, type VignetteOptions } from './stylization/vignette';
 
 /**
  * Parameter types for every built-in filter.

@@ -1,5 +1,5 @@
 import type { TextmodeLayer, TextmodePlugin, TextmodePluginContext } from 'textmode.js';
-import { TextmodeFilterManager } from '../runtime/TextmodeFilterManager.js';
+import { TextmodeFilterManager } from '../runtime/TextmodeFilterManager';
 import packageMetadata from '../../package.json' with { type: 'json' };
 
 /**

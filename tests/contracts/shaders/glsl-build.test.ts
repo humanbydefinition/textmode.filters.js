@@ -8,7 +8,7 @@ import {
 	discoverShaderFiles,
 	parseDefaultExport,
 	transformedCode,
-} from '../../harness/shaderTransform.js';
+} from '../../harness/shaderTransform';
 
 describe('filters GLSL build contract', () => {
 	let plugin: ReturnType<typeof createFiltersPlugin> extends Promise<infer T> ? T : never;

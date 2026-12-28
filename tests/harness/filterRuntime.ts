@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 import type { TextmodeFramebuffer, TextmodePluginContext } from 'textmode.js';
 
-import { framebuffer } from './framebuffer.js';
+import { framebuffer } from './framebuffer';
 
 export interface FilterRuntime {
 	readonly base: object;

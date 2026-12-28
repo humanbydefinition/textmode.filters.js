@@ -6,12 +6,12 @@ import type {
 	Textmodifier,
 } from 'textmode.js';
 
-import { BUILTIN_CATALOG } from '../builtins/catalog.js';
-import type { FilterName, TextmodeFilterShader, TextmodeFilterUniformDefinitions } from '../public/filter-types.js';
-import { FilterRegistry } from './FilterRegistry.js';
-import { FilterRenderer } from './FilterRenderer.js';
-import { FilterScheduler } from './FilterScheduler.js';
-import type { NormalizedFilterDescriptor, ResolvedFilterPass } from './types.js';
+import { BUILTIN_CATALOG } from '../builtins/catalog';
+import type { FilterName, TextmodeFilterShader, TextmodeFilterUniformDefinitions } from '../public/filter-types';
+import { FilterRegistry } from './FilterRegistry';
+import { FilterRenderer } from './FilterRenderer';
+import { FilterScheduler } from './FilterScheduler';
+import type { NormalizedFilterDescriptor, ResolvedFilterPass } from './types';
 
 /**
  * Owns filter registration, queues, GPU resources, pass execution, and cleanup.

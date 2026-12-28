@@ -1,5 +1,5 @@
 import type { TextmodeShader, TextmodeUniformValue } from 'textmode.js';
-import type { BuiltInFilterName } from '../builtins/catalog.js';
+import type { BuiltInFilterName } from '../builtins/catalog';
 
 /**
  * Uniform declarations for a custom filter, mapping GLSL names to public parameter names and defaults.

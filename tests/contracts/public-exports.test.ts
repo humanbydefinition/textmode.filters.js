@@ -28,7 +28,7 @@ import {
 	type TextmodeFilterUniformDefinitions,
 	type ThresholdOptions,
 	type VignetteOptions,
-} from '../../src/index.js';
+} from '../../src/index';
 
 declare const manager: TextmodeFilterManager;
 declare const shader: TextmodeFilterShader;
