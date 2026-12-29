@@ -28,10 +28,6 @@ export class FilterRenderer {
 		this._vertexSource = filterVertexSource;
 	}
 
-	public get vertexSource(): string {
-		return this._vertexSource;
-	}
-
 	public applyLayer(
 		layer: TextmodeLayer,
 		input: TextmodeFramebuffer,
@@ -140,6 +136,10 @@ export class FilterRenderer {
 		pool[1].dispose();
 		this._pools.delete(pool);
 		if (this._compositePool === pool) this._compositePool = undefined;
+	}
+
+	public get vertexSource(): string {
+		return this._vertexSource;
 	}
 }
 
