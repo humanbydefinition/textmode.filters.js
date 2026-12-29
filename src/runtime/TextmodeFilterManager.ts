@@ -215,6 +215,7 @@ export class TextmodeFilterManager {
 		for (const entry of entries) {
 			const descriptor = this._registry.get(entry.name);
 			if (!descriptor) {
+				// eslint-disable-next-line no-console -- Warn when skipping an unregistered filter name.
 				console.warn(`[textmode.filters.js] Unknown filter: "${entry.name}". Skipping.`);
 				continue;
 			}

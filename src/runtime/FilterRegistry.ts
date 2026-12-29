@@ -66,10 +66,10 @@ export class FilterRegistry {
 	}
 
 	public async initializeBuiltins(): Promise<void> {
-		const compiled: Array<{
+		const compiled: {
 			descriptor: NormalizedFilterDescriptor;
 			shader: NonNullable<NormalizedFilterDescriptor['shader']>;
-		}> = [];
+		}[] = [];
 		try {
 			for (const [id, descriptor] of this._descriptors) {
 				if (!descriptor.source || descriptor.shader) continue;
