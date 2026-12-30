@@ -52,6 +52,4 @@ export type { SepiaOptions } from './builtins/color-adjustment/sepia';
 export type { ThresholdOptions } from './builtins/color-adjustment/threshold';
 export type { VignetteOptions } from './builtins/stylization/vignette';
 
-// No browser globals are installed at import time: importing this package must not
-// overwrite properties owned by the host page. Browser consumers use the UMD
-// bundle global namespace or named ESM imports instead.
+// The classic UMD build exposes legacy aliases. Module imports use named exports.

@@ -40,21 +40,24 @@ Use it to apply and tune GPU filters interactively while your sketch runs.
 Follow the [official installation guide](https://code.textmode.art/docs/installation) to install
 `textmode.filters.js` alongside `textmode.js` with npm or browser-ready UMD bundles.
 
-### Migrating script tags
+### Classic script tags
 
-Load the core UMD bundle first and the add-on second. Replace the former bare
-`FiltersPlugin` global with the namespace export. Adjust these paths to your local bundles.
+Load the core UMD bundle first and the add-on second. Use `FiltersPlugin` directly in
+your plugins list. Adjust these paths to your local bundles.
 
 ```html
 <script src="./textmode.umd.js"></script>
 <script src="./textmode.filters.umd.js"></script>
 <script>
-  const t = textmode.create({ plugins: [textmodeFilters.FiltersPlugin] });
+  const t = textmode.create({ plugins: [FiltersPlugin] });
   t.draw(() => t.print('A', 0, 0));
 </script>
 ```
 
-For ES modules, keep using `import { FiltersPlugin } from 'textmode.filters.js'`.
+If the page already defines `FiltersPlugin`, use `TextmodeFilters.FiltersPlugin`.
+The previous `textmodeFilters` namespace is also available when that name is free.
+
+For ES modules, use `import { FiltersPlugin } from 'textmode.filters.js'`.
 
 ## Next steps
 
