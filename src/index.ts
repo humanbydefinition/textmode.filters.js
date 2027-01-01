@@ -1,28 +1,43 @@
 /**
  * @packageDocumentation
- * Complete optional filter system for textmode.js, including 18 setup-compiled GPU effects,
- * custom registration, layer/global/final queues, and automatic resource cleanup.
  *
- * @categoryDescription Workflow
- * The plugin that installs the filter system on a textmode.js sketch.
+ * Apply 18 built-in GPU filters or register custom effects for a single
+ * layer or the entire sketch.
  *
- * @categoryDescription Filter management
- * The runtime that owns filter registration, queues, GPU resources, and cleanup.
+ * ## Sketch workflow
+ *
+ * 1. Add {@link FiltersPlugin} to the sketch's plugins.
+ * 2. Queue filters by name, for example `t.filter('invert')` for the composited
+ *    scene.
+ * 3. Pass parameters when the effect accepts them, for example
+ *    `t.layers.base.filter('saturation', { amount: 1.6 })`.
+ * 4. Register custom filters and inspect availability with `t.filters`.
+ *
+ * The callback determines when each filter runs.
+ *
+ * - Call `layer.filter()` in `layer.draw()` to filter the converted layer before
+ *   `layer.postDraw()`, or in `layer.postDraw()` to include its drawing too.
+ * - Call `t.filter()` in `t.draw()` to filter the composited scene.
+ * - Call `t.filter()` inside `t.finalDraw()` to apply a final effect after
+ *   the other scene filters.
+ *
+ * @categoryDescription Core workflow
+ * Install the plugin and manage the filters available to your sketch.
  *
  * @categoryDescription Built-in filters
- * The shipped filter names and their parameter types.
- *
- * @categoryDescription Custom filters
- * Types used when registering bespoke GPU filters on the manager.
+ * Look up a built-in name and the arguments it accepts.
  *
  * @categoryDescription Color adjustment filters
- * Configuration options for the bundled color-adjustment effects.
+ * Change brightness, contrast, hue and other color values.
  *
  * @categoryDescription Distortion filters
- * Configuration options for the bundled distortion effects.
+ * Shift channels, warp the grid or enlarge pixels.
  *
  * @categoryDescription Stylization filters
- * Configuration options for the bundled stylization effects.
+ * Add glow, grain, scanlines and other screen effects.
+ *
+ * @categoryDescription Custom filters
+ * Name a filter and describe its shader and uniforms.
  *
  * @showCategories
  */

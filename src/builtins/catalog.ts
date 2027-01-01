@@ -21,85 +21,141 @@ import { vignetteFilter, type VignetteOptions } from './stylization/vignette';
 /**
  * Parameter types for every built-in filter.
  *
+ * Built-in names are the closed set in {@link BuiltInFilterName}; use
+ * {@link FilterName} when a name may also refer to a custom filter.
+ *
+ * The map includes three filter families:
+ * - **Color adjustment filters:** Choose a color effect. Invert takes no parameters.
+ * - **Distortion filters:** Control how the effect samples neighboring pixels.
+ * - **Stylization filters:** Look up the settings for each screen effect.
+ *
  * @category Built-in filters
+ * @categoryDescription Color adjustment filters
+ * Configure color adjustment filters.
+ *
+ * @categoryDescription Distortion filters
+ * Configure distortion filters.
+ *
+ * @categoryDescription Stylization filters
+ * Configure stylization filters.
+ *
+ * @showCategories
  */
 export interface BuiltInFilterParameterMap {
 	/**
-	 * Invert has no configurable parameters.
+	 * Invert colors. Takes no parameters.
+	 *
+	 * @category Color adjustment filters
 	 */
 	invert: void;
 	/**
-	 * Grayscale parameters.
+	 * Desaturate by a blend amount or use {@link GrayscaleOptions}.
+	 *
+	 * @category Color adjustment filters
 	 */
 	grayscale: number | GrayscaleOptions | void;
 	/**
-	 * Sepia parameters.
+	 * Apply a sepia tint with a blend amount or {@link SepiaOptions}.
+	 *
+	 * @category Color adjustment filters
 	 */
 	sepia: number | SepiaOptions | void;
 	/**
-	 * Threshold parameters.
+	 * Choose black or white using a luminance cutoff or {@link ThresholdOptions}.
+	 *
+	 * @category Color adjustment filters
 	 */
 	threshold: number | ThresholdOptions | void;
 	/**
-	 * Brightness parameters.
+	 * Adjust brightness with a multiplier or {@link BrightnessOptions}.
+	 *
+	 * @category Color adjustment filters
 	 */
 	brightness: number | BrightnessOptions | void;
 	/**
-	 * Contrast parameters.
+	 * Adjust contrast with a multiplier or {@link ContrastOptions}.
+	 *
+	 * @category Color adjustment filters
 	 */
 	contrast: number | ContrastOptions | void;
 	/**
-	 * Saturation parameters.
+	 * Adjust saturation with a multiplier or {@link SaturationOptions}.
+	 *
+	 * @category Color adjustment filters
 	 */
 	saturation: number | SaturationOptions | void;
 	/**
-	 * Hue rotation parameters.
+	 * Rotate hue by an angle in degrees or use {@link HueRotateOptions}.
+	 *
+	 * @category Color adjustment filters
 	 */
 	hueRotate: number | HueRotateOptions | void;
 	/**
-	 * Posterize parameters.
+	 * Reduce color levels with a count or {@link PosterizeOptions}.
+	 *
+	 * @category Color adjustment filters
 	 */
 	posterize: number | PosterizeOptions | void;
 	/**
-	 * Chromatic aberration parameters.
+	 * Separate color channels by pixel distance or use {@link ChromaticAberrationOptions}.
+	 *
+	 * @category Distortion filters
 	 */
 	chromaticAberration: number | ChromaticAberrationOptions | void;
 	/**
-	 * Pixelate parameters.
+	 * Enlarge pixels by block size or use {@link PixelateOptions}.
+	 *
+	 * @category Distortion filters
 	 */
 	pixelate: number | PixelateOptions | void;
 	/**
-	 * Grid distortion parameters.
+	 * Warp cell sizes from factor arrays or use {@link GridDistortionOptions}.
+	 *
+	 * @category Distortion filters
 	 */
 	gridDistortion: number | GridDistortionOptions | void;
 	/**
-	 * Glitch parameters.
+	 * Add digital glitch distortion by amount or use {@link GlitchOptions}.
+	 *
+	 * @category Stylization filters
 	 */
 	glitch: number | GlitchOptions | void;
 	/**
-	 * CRT simulation parameters.
+	 * Emulate a curved CRT screen with {@link CrtMattiasOptions}.
+	 *
+	 * @category Stylization filters
 	 */
 	crtMattias: number | CrtMattiasOptions | void;
 	/**
-	 * Scanline parameters.
+	 * Draw horizontal scanlines by count or use {@link ScanlinesOptions}.
+	 *
+	 * @category Stylization filters
 	 */
 	scanlines: number | ScanlinesOptions | void;
 	/**
-	 * Vignette parameters.
+	 * Darken the edges by amount or use {@link VignetteOptions}.
+	 *
+	 * @category Stylization filters
 	 */
 	vignette: number | VignetteOptions | void;
 	/**
-	 * Bloom parameters.
+	 * Add a glow around bright areas or configure {@link BloomOptions}.
+	 *
+	 * @category Stylization filters
 	 */
 	bloom: number | BloomOptions | void;
 	/**
-	 * Film grain parameters.
+	 * Overlay animated grain by intensity or use {@link FilmGrainOptions}.
+	 *
+	 * @category Stylization filters
 	 */
 	filmGrain: number | FilmGrainOptions | void;
 }
 
 /**
- * Names installed synchronously by {@link FiltersPlugin}.
+ * Names of the built-in filters installed by {@link FiltersPlugin}.
+ *
+ * Use {@link FilterName} when a name may also refer to a custom filter.
  *
  * @category Built-in filters
  */

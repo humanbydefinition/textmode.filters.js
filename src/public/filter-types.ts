@@ -19,7 +19,10 @@ export type TextmodeFilterUniformDefinitions = Record<
 export type TextmodeFilterShader = TextmodeShader | string;
 
 /**
+ * Any built-in or custom filter name.
+ *
  * Built-in names retain completion while arbitrary custom names remain valid.
+ * Use {@link BuiltInFilterName} when the name must be one of the shipped filters.
  *
  * @category Custom filters
  */
