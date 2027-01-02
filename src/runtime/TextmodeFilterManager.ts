@@ -6,17 +6,21 @@ import type {
 	Textmodifier,
 } from 'textmode.js';
 
-import { BUILTIN_CATALOG } from '../builtins/catalog.js';
-import type { FilterName, TextmodeFilterShader, TextmodeFilterUniformDefinitions } from '../public/filter-types.js';
-import { FilterRegistry } from './FilterRegistry.js';
-import { FilterRenderer } from './FilterRenderer.js';
-import { FilterScheduler } from './FilterScheduler.js';
-import type { NormalizedFilterDescriptor, ResolvedFilterPass } from './types.js';
+import { BUILTIN_CATALOG } from '../builtins/catalog';
+import type { FilterName, TextmodeFilterShader, TextmodeFilterUniformDefinitions } from '../public/filter-types';
+import { FilterRegistry } from './FilterRegistry';
+import { FilterRenderer } from './FilterRenderer';
+import { FilterScheduler } from './FilterScheduler';
+import type { NormalizedFilterDescriptor, ResolvedFilterPass } from './types';
 
 /**
  * Owns filter registration, queues, GPU resources, pass execution, and cleanup.
  *
- * @category Filter management
+ * Access the manager installed by {@link FiltersPlugin} through `t.filters`.
+ * Use it to register custom filters, check whether a filter is available, or
+ * remove a filter and dispose its shader.
+ *
+ * @category Core workflow
  */
 export class TextmodeFilterManager {
 	private readonly _textmodifier: Textmodifier;
@@ -39,8 +43,15 @@ export class TextmodeFilterManager {
 	}
 
 	/**
-	 * Register or replace a custom filter. String sources and URLs compile before the returned promise resolves.
-	 * Caller-provided shaders are owned by the manager and disposed on replacement, unregister, or plugin uninstall.
+	 * Register or replace a custom filter.
+	 *
+	 * String sources and URLs compile before the returned promise resolves.
+	 * Caller-provided shaders are owned by the manager and disposed on
+	 * replacement, unregister, or plugin uninstall.
+	 *
+	 * @param id - Unique filter name used with `layer.filter()` and `t.filter()`.
+	 * @param shader - Precompiled shader, inline fragment source, or shader URL.
+	 * @param uniforms - Uniform bindings that map GLSL names to parameter names and defaults.
 	 *
 	 * @example
 	 * ```ts
@@ -60,6 +71,9 @@ export class TextmodeFilterManager {
 	/**
 	 * Unregister a filter and dispose its compiled shader.
 	 *
+	 * @param id - Filter name to remove.
+	 * @returns `true` when a registered filter was removed; `false` otherwise.
+	 *
 	 * @example
 	 * ```ts
 	 * t.filters.unregister('duotone');
@@ -71,6 +85,9 @@ export class TextmodeFilterManager {
 
 	/**
 	 * Return whether a filter name is currently registered.
+	 *
+	 * @param id - Filter name to check.
+	 * @returns `true` when the filter is registered; `false` otherwise.
 	 *
 	 * @example
 	 * ```ts
@@ -215,6 +232,7 @@ export class TextmodeFilterManager {
 		for (const entry of entries) {
 			const descriptor = this._registry.get(entry.name);
 			if (!descriptor) {
+				// eslint-disable-next-line no-console -- Warn when skipping an unregistered filter name.
 				console.warn(`[textmode.filters.js] Unknown filter: "${entry.name}". Skipping.`);
 				continue;
 			}

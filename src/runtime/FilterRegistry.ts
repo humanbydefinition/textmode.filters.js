@@ -1,7 +1,7 @@
 import type { Textmodifier } from 'textmode.js';
-import type { BuiltinFilterDescriptor } from '../builtins/definition.js';
-import type { NormalizedFilterDescriptor, UniformBinding } from './types.js';
-import type { TextmodeFilterShader, TextmodeFilterUniformDefinitions } from '../public/filter-types.js';
+import type { BuiltinFilterDescriptor } from '../builtins/definition';
+import type { NormalizedFilterDescriptor, UniformBinding } from './types';
+import type { TextmodeFilterShader, TextmodeFilterUniformDefinitions } from '../public/filter-types';
 
 /**
  * Owns filter definitions, shader compilation, atomic replacement, lookup, and disposal.
@@ -66,10 +66,10 @@ export class FilterRegistry {
 	}
 
 	public async initializeBuiltins(): Promise<void> {
-		const compiled: Array<{
+		const compiled: {
 			descriptor: NormalizedFilterDescriptor;
 			shader: NonNullable<NormalizedFilterDescriptor['shader']>;
-		}> = [];
+		}[] = [];
 		try {
 			for (const [id, descriptor] of this._descriptors) {
 				if (!descriptor.source || descriptor.shader) continue;

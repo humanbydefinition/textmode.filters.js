@@ -7,7 +7,7 @@ import type {
 } from 'textmode.js';
 
 import filterVertexSource from '../shaders/filter.vert';
-import type { ResolvedFilterPass } from './types.js';
+import type { ResolvedFilterPass } from './types';
 
 type ScratchPool = [TextmodeFramebuffer, TextmodeFramebuffer];
 
@@ -26,10 +26,6 @@ export class FilterRenderer {
 	constructor(textmodifier: Textmodifier) {
 		this._textmodifier = textmodifier;
 		this._vertexSource = filterVertexSource;
-	}
-
-	public get vertexSource(): string {
-		return this._vertexSource;
 	}
 
 	public applyLayer(
@@ -140,6 +136,10 @@ export class FilterRenderer {
 		pool[1].dispose();
 		this._pools.delete(pool);
 		if (this._compositePool === pool) this._compositePool = undefined;
+	}
+
+	public get vertexSource(): string {
+		return this._vertexSource;
 	}
 }
 

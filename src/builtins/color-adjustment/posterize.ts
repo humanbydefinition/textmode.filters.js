@@ -1,4 +1,4 @@
-import { defineBuiltinFilter } from '../definition.js';
+import { defineBuiltinFilter } from '../definition';
 import posterizeSource from './posterize.frag';
 
 /**

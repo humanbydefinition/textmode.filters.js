@@ -2,13 +2,13 @@ import { resolve } from 'node:path';
 
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { BUILTIN_CATALOG } from '../../../src/builtins/catalog.js';
+import { BUILTIN_CATALOG } from '../../../src/builtins/catalog';
 import {
 	createFiltersPlugin,
 	discoverShaderFiles,
 	parseDefaultExport,
 	transformedCode,
-} from '../../harness/shaderTransform.js';
+} from '../../harness/shaderTransform';
 import { readFileSync } from 'node:fs';
 
 const HOST_UNIFORMS = new Set(['u_texture', 'u_resolution']);

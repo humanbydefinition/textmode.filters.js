@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { BUILTIN_CATALOG } from '../../src/builtins/catalog.js';
-import { FiltersPlugin, TextmodeFilterManager } from '../../src/index.js';
-import { filterRuntime } from '../harness/filterRuntime.js';
-import { framebuffer } from '../harness/framebuffer.js';
+import { BUILTIN_CATALOG } from '../../src/builtins/catalog';
+import { FiltersPlugin, TextmodeFilterManager } from '../../src/index';
+import { filterRuntime } from '../harness/filterRuntime';
+import { framebuffer } from '../harness/framebuffer';
 
 afterEach(() => {
 	vi.restoreAllMocks();
@@ -67,13 +67,13 @@ describe('plugin lifecycle', () => {
 		expect(runtime.buffers.every((buffer) => vi.mocked(buffer.dispose).mock.calls.length === 1)).toBe(true);
 	});
 
-	it('exposes the plugin global on window when present', async () => {
+	it('does not install globals on window at import time', async () => {
 		const browserWindow = {};
 		vi.stubGlobal('window', browserWindow);
 		vi.resetModules();
-		const filtersModule = await import('../../src/index.js');
+		const filtersModule = await import('../../src/index');
 		expect(filtersModule.FiltersPlugin).toBeDefined();
 		expect(filtersModule.TextmodeFilterManager).toBeDefined();
-		expect(browserWindow).toEqual({ FiltersPlugin: filtersModule.FiltersPlugin });
+		expect(browserWindow).toEqual({});
 	});
 });

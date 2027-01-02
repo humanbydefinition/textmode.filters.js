@@ -1,69 +1,31 @@
-import { fileURLToPath } from 'node:url';
-import { defineConfig } from 'vite';
-import { textmodeGlsl } from '@textmode/build';
-import manifest from './package.json' with { type: 'json' };
+import { defineTextmodeLibrary } from '@textmode/build';
 
-const entry = fileURLToPath(new URL('./src/index.ts', import.meta.url));
+const globalName = 'TextmodeFilters';
 
-export default defineConfig({
+export default defineTextmodeLibrary({
+	globalName,
+	glsl: { shaderRoots: ['src/builtins', 'src/shaders'] },
 	plugins: [
-		textmodeGlsl({
-			shaderRoots: ['src/builtins', 'src/shaders'],
-		}),
+		{
+			name: 'textmode-filters-umd-globals',
+			outputOptions(output) {
+				if (output.format !== 'umd') return;
+
+				// Match the UMD wrapper's browser branch before installing legacy aliases.
+				return {
+					...output,
+					footer: `
+		(function () {
+			if (typeof window === 'undefined' ||
+				(typeof exports === 'object' && typeof module !== 'undefined') ||
+				(typeof define === 'function' && define.amd)) return;
+
+			if (!('FiltersPlugin' in window)) window.FiltersPlugin = window.${globalName}.FiltersPlugin;
+			if (!("textmodeFilters" in window)) window.textmodeFilters = window.${globalName};
+		})();
+					`,
+				};
+			},
+		},
 	],
-	resolve: {
-		alias: {
-			[manifest.name]: entry,
-		},
-	},
-	server: {
-		open: '/examples/index.html',
-	},
-	define: {
-		__TEXTMODE_VERSION__: JSON.stringify(manifest.version),
-		IS_MINIFIED: 'true',
-	},
-	build: {
-		emptyOutDir: true,
-		lib: {
-			entry,
-		},
-		minify: 'terser',
-		terserOptions: {
-			ecma: 2020,
-			compress: {
-				drop_debugger: true,
-				passes: 2,
-			},
-			mangle: {
-				properties: {
-					regex: /^_/,
-					keep_quoted: true,
-				},
-			},
-			format: {
-				comments: false,
-			},
-		},
-		rolldownOptions: {
-			external: ['textmode.js'],
-			treeshake: {
-				moduleSideEffects: true,
-			},
-			output: [
-				{
-					format: 'es',
-					entryFileNames: 'textmode.filters.esm.js',
-				},
-				{
-					format: 'umd',
-					name: 'textmodeFilters',
-					entryFileNames: 'textmode.filters.umd.js',
-					globals: {
-						'textmode.js': 'textmode',
-					},
-				},
-			],
-		},
-	},
 });

@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, extname, relative, resolve, sep } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -34,6 +34,20 @@ function areaOf(file: string): string {
 	return first === 'builtins' || first === 'runtime' || first === 'public' || first === 'plugin' ? first : 'root';
 }
 
+function resolveImportTarget(fromFile: string, specifier: string): string {
+	const raw = resolve(dirname(fromFile), specifier);
+	if (existsSync(raw) && !statSync(raw).isDirectory()) {
+		return raw;
+	}
+	if (raw.endsWith('.js')) {
+		const tsCandidate = `${raw.slice(0, -3)}.ts`;
+		if (existsSync(tsCandidate)) return tsCandidate;
+	}
+	if (existsSync(`${raw}.ts`)) return `${raw}.ts`;
+	if (existsSync(resolve(raw, 'index.ts'))) return resolve(raw, 'index.ts');
+	return raw;
+}
+
 function importsFrom(code: string, file: string): ImportEdge[] {
 	const edges: ImportEdge[] = [];
 	const pattern = /(?:^|\n)(import|export)([^'"]*?)from\s*['"]([^'"]+)['"]/g;
@@ -42,7 +56,7 @@ function importsFrom(code: string, file: string): ImportEdge[] {
 		const specifier = match[3]!;
 		if (!specifier.startsWith('.')) continue;
 		const typeOnly = /(?:^|[^$\w])(?:type\b)/.test(match[2]!);
-		edges.push({ from: file, to: resolve(dirname(file), specifier), typeOnly, specifier });
+		edges.push({ from: file, to: resolveImportTarget(file, specifier), typeOnly, specifier });
 	}
 	return edges;
 }

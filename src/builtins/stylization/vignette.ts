@@ -1,4 +1,4 @@
-import { defineBuiltinFilter } from '../definition.js';
+import { defineBuiltinFilter } from '../definition';
 import vignetteSource from './vignette.frag';
 
 /**

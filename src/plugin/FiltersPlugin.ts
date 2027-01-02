@@ -1,11 +1,15 @@
 import type { TextmodeLayer, TextmodePlugin, TextmodePluginContext } from 'textmode.js';
-import { TextmodeFilterManager } from '../runtime/TextmodeFilterManager.js';
+import { TextmodeFilterManager } from '../runtime/TextmodeFilterManager';
 import packageMetadata from '../../package.json' with { type: 'json' };
 
 /**
- * GPU-accelerated filters plugin. Installing it adds the complete 18-filter workflow to one Textmodifier.
+ * Install the GPU filter system on one textmode.js sketch.
  *
- * @category Workflow
+ * Installing the plugin registers all 18 built-in filters and adds
+ * `t.filter()`, `t.filters`, `t.finalDraw()`, and `layer.filter()` to that
+ * sketch. The plugin owns the manager and cleans it up when uninstalled.
+ *
+ * @category Core workflow
  */
 export const FiltersPlugin: TextmodePlugin = {
 	name: packageMetadata.name,
